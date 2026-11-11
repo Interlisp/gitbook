@@ -12,7 +12,7 @@ However, if you just want to get a taste of Interlisp without the extra effort o
 * Select the Exec you want to run. For this exercise, select `Interlisp`
 * Leave the `Fill browser window` option set.
 
-Select `Run Medley`. Your browser will open a window that represents the Interlisp Desktop and looks much like this:&#x20;
+Select `Run Medley`. Your browser will open a window that represents the Interlisp Desktop and looks much like this:
 
 ![image](../../.gitbook/assets/Interlisp\_Screen).
 

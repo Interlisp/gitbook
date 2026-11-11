@@ -10,7 +10,7 @@ The [**2021 Medley Interlisp Annual Report** ](2021-medley-interlisp-annual-repo
 
 * Documentation update. We're updating the project documentation. Feel free to make suggestions for improvement
 * Significant development of integration with GitHub (via the `GITFNS` module) for doing a Lisp-based PR review workflow.
-* ...&#x20;
+* ...
 
 ### 3/2022 <a href="#32022" id="32022"></a>
 

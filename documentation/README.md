@@ -13,7 +13,7 @@ description: >-
 
 
 
-* 👀 Getting started , linked from&#x20;
+* 👀 Getting started , linked from
 * 🔥[Project News](../Project-News/) updated periodically.
 * [Guest Book](../Guest-Book/). Add your name and some things about you.
 * [Meeting Agendas and Notes](../Meeting-Agendas-and-Notes/)

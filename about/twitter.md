@@ -19,7 +19,7 @@ A new favorite project: People from 1970s PARC + PARC-adjacent folks are careful
 
 {% embed url="https://twitter.com/ftrain/status/1470969313804926982?s=20&t=9iYQ3AupAmiv0MND24zQRQ" %}
 
-> Retro projects are often extremely toxic, but here they're taking care to set up a modern dev community (Zoom calls, code of conduct), enhancing docs, publishing a thorough annual report, and preserving "legacy" versions of the software too.&#x20;
+> Retro projects are often extremely toxic, but here they're taking care to set up a modern dev community (Zoom calls, code of conduct), enhancing docs, publishing a thorough annual report, and preserving "legacy" versions of the software too.
 >
 > — Paul Ford (@ftrain) [December 15, 2021](https://twitter.com/ftrain/status/1470969313804926982?ref\_src=twsrc%5Etfw)
 

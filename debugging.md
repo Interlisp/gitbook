@@ -14,14 +14,14 @@ Part of what sets Medley apart is a collection of dedicated functions and featur
 Remember, we can refer to line numbers from any Exec. You might find it helpful to work with multiple smaller Execs, each focusing on a unique function of the larger program.
 {% endhint %}
 
-Back in the SEdit chapter, we learned about editing the definition of a function with `(DF function-name)`, which Medley internally translates to `(ED 'NAME '(FUNCTIONS FNS :DONTWAIT))`. You don't need to use this expanded form, but it's good to know what goes on in the background.&#x20;
+Back in the SEdit chapter, we learned about editing the definition of a function with `(DF function-name)`, which Medley internally translates to `(ED 'NAME '(FUNCTIONS FNS :DONTWAIT))`. You don't need to use this expanded form, but it's good to know what goes on in the background.
 
 &#x20;`(ED 'function-name)`
 
 While `DF` is for editing functions only, `ED` is the default editor function we can use to edit any File Manager object, including function definitions, variable values, property lists, or file package commands through SEdit.
 
 {% hint style="info" %}
-The `:DONTWAIT` statement in DF’s call to ED lets SEdit return immediately, so the Exec doesn’t stall after starting an edit. This means you can continue working in the Exec while making edits in SEdit and changes take effect as you make them, without waiting for a completion command.&#x20;
+The `:DONTWAIT` statement in DF’s call to ED lets SEdit return immediately, so the Exec doesn’t stall after starting an edit. This means you can continue working in the Exec while making edits in SEdit and changes take effect as you make them, without waiting for a completion command.
 
 Try both DF and ED to edit a function. Does one of them let you switch to the Exec freely? Which one restricts you to SEdit?
 {% endhint %}
@@ -64,7 +64,7 @@ Let's define a function that prints out the factorial of any given number.
 
 <figure><img src=".gitbook/assets/real factorial.png" alt=""><figcaption></figcaption></figure>
 
-Factorials can be quite large. Suppose we want to limit the program so that only factorials of numbers no greater than 10 are printed. Pull up SEdit to edit the function `factorial`. Add another condition to the COND block:&#x20;
+Factorials can be quite large. Suppose we want to limit the program so that only factorials of numbers no greater than 10 are printed. Pull up SEdit to edit the function `factorial`. Add another condition to the COND block:
 
 `((GREATERP X 10) (ERROR "This number is too large. X should be less than 11."))`
 
@@ -72,7 +72,7 @@ This tells Medley to break the function if X is greater than 10.
 
 <figure><img src=".gitbook/assets/screenshot_1119 (1).png" alt=""><figcaption></figcaption></figure>
 
-Once the new function is compiled, try a few different values to test if it's working as intended.&#x20;
+Once the new function is compiled, try a few different values to test if it's working as intended.
 
 For `(factorial 11)`, or any number larger than 10, you should see the break window appear with your message:
 
@@ -82,7 +82,7 @@ For `(factorial 11)`, or any number larger than 10, you should see the break win
 
 #### TRACE
 
-When your program is not acting as intended, the final output might not necessarily reveal what you need to fix. Being able to look at the internal calculations your functions are making and what output they generate at every step is a useful feature, and TRACE lets us do exactly that.&#x20;
+When your program is not acting as intended, the final output might not necessarily reveal what you need to fix. Being able to look at the internal calculations your functions are making and what output they generate at every step is a useful feature, and TRACE lets us do exactly that.
 
 Let's trace our factorial function.
 

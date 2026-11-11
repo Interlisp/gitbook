@@ -43,7 +43,7 @@ Options like Page Layout, Char looks, and Para looks will open their respective 
 The expanded menu gives us a lot of options to change the look and layout of our text and the page. Except for APPLY, SHOW, and NEUTRAL, in the persistent menu, some menu items have three states (On, Off, Neutral) and some have two states (On and Neutral):
 
 {% hint style="info" %}
-These three states can either be applied or removed from your selected text or to your page. Remember, you can select a piece of text by using the left mouse button for selecting letters, the middle mouse button for selecting words, and holding down and dragging the right mouse button over larger chunks of text like sentences and paragraphs.&#x20;
+These three states can either be applied or removed from your selected text or to your page. Remember, you can select a piece of text by using the left mouse button for selecting letters, the middle mouse button for selecting words, and holding down and dragging the right mouse button over larger chunks of text like sentences and paragraphs.
 {% endhint %}
 
 On:
@@ -60,7 +60,7 @@ Another left-click shows an oblique line across the option, indicating that the 
 
 Neutral:
 
-Another left-click removes either the on or off state and returns the option to a neutral state, indicating that this change is no longer in effect.&#x20;
+Another left-click removes either the on or off state and returns the option to a neutral state, indicating that this change is no longer in effect.
 
 <figure><img src=".gitbook/assets/image (24).png" alt=""><figcaption></figcaption></figure>
 
@@ -108,7 +108,7 @@ The file we saved earlier, plain-text.txt, has now been imported to TEdit for us
 
 #### Saving TEdit Files
 
-We can save ("put") our text as formatted text, plain text, or render ("hardcopy") it to a PDF file.&#x20;
+We can save ("put") our text as formatted text, plain text, or render ("hardcopy") it to a PDF file.
 
 To create a PDF:\
 Hold down the right mouse button on top of the black title bar. Expand the menu item Hardcopy and select File.
@@ -129,7 +129,7 @@ Hold down the middle mouse button on top of the black title bar. Expand the menu
 
 <figure><img src=".gitbook/assets/image (3) (1).png" alt=""><figcaption></figcaption></figure>
 
-You'll see a prompt appear above the title bar, asking for the path to save the file.&#x20;
+You'll see a prompt appear above the title bar, asking for the path to save the file.
 
 <figure><img src=".gitbook/assets/image (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 

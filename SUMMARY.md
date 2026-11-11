@@ -1,7 +1,7 @@
-# Table of contents
+# Table of Contents
 
 * [Before You Begin](README.md)
-* [Introduction](<README (1).md>)
+* [Introduction](introduction.md)
 * [Medley Online and Medley Local](medley-online-and-medley-local.md)
 * [Understanding and Navigating the Interface](understanding-and-navigating-the-interface.md)
 * [Understanding Lisp Syntax](understanding-lisp-syntax.md)
@@ -10,10 +10,10 @@
 * [Iterators and Conditionals](iterators-and-conditionals.md)
 * [Build Your First Interactive Program](build-your-first-interactive-program.md)
 * [Saving Your Work](saving-your-work.md)
-* [Editing functions with SEdit](sedit.md)
+* [Editing Functions with SEdit](sedit.md)
 * [The File Browser](the-file-browser.md)
 * [Debugging](debugging.md)
 * [TEdit, the WYSIWYG Text Editor](tedit-the-wysiwyg-text-editor.md)
-* [Drawing and Displaystreams](drawing-and-displaystreams.md)
+* [Drawing and Display Streams](drawing-and-displaystreams.md)
 * [Making a Graph with Grapher](making-a-graph-with-grapher.md)
 * [Additional Resources](additional-resources.md)

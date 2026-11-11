@@ -1,12 +1,12 @@
 # Making a Graph with Grapher
 
-Grapher is a small program for making graphs in Medley. There are a few ways to do that, but for now, we'll stick to the easiest method.&#x20;
+Grapher is a small program for making graphs in Medley. There are a few ways to do that, but for now, we'll stick to the easiest method.
 
 The function SHOWGRAPH displays graphs and allows you to edit them. The parameters of SHOWGRAPH are:
 
 `(SHOWGRAPH graph window lefibuttonfn middlebuttonfn topjustifyflg alloweditflg copybuttoneventfn)`
 
-We won't go over what all the parameters do in this primer. Instead, let's try making our first graph.&#x20;
+We won't go over what all the parameters do in this primer. Instead, let's try making our first graph.
 
 Start by declaring a variable name. In an Exec, type:
 
@@ -58,7 +58,7 @@ You'll notice a straight line from Node ONE to ONE A in your graph window. Add t
 
 <figure><img src=".gitbook/assets/image (12).png" alt=""><figcaption></figcaption></figure>
 
-You can also move and delete nodes. To move a node, select Move Node from the menu. Once the menu disappears, hold down the left mouse button on the node you want to move, drag it to a new location, and let go.&#x20;
+You can also move and delete nodes. To move a node, select Move Node from the menu. Once the menu disappears, hold down the left mouse button on the node you want to move, drag it to a new location, and let go.
 
 To delete a node, select Delete from the menu and then the node to be deleted.
 
