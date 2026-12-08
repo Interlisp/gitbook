@@ -12,11 +12,11 @@ By combining atoms into lists and other s-expressions, we can build more complex
 
 Functions are reusable tasks broken down into steps for computers to understand. A function is made of three key components:
 
-(1) A name so we can call it. Calling a function tells the computer to start the task.&#x20;
+(1) A name so we can call it. Calling a function tells the computer to start the task.
 
-In Interlisp, we can define a function with `DEFINEQ` .&#x20;
+In Interlisp, we can define a function with `DEFINEQ` .
 
-`(DEFINEQ (function-name (LAMBDA (X Y) (PRINT X) (PRINT Y))))` defines a function called function-name with the arguments `X` and `Y` and the "forms" `(PRINT X)` and `(PRINT Y)`.&#x20;
+`(DEFINEQ (function-name (LAMBDA (X Y) (PRINT X) (PRINT Y))))` defines a function called function-name with the arguments `X` and `Y` and the "forms" `(PRINT X)` and `(PRINT Y)`.
 
 We call functions by enclosing them in parentheses: `(function-name X Y)`.
 
@@ -24,11 +24,11 @@ We call functions by enclosing them in parentheses: `(function-name X Y)`.
 Make sure you are in an Interlisp Exec. DEFINEQ is specific to Interlisp and won't work for Common Lisp.
 {% endhint %}
 
-(2) A set of directions telling the computer how to perform the task.&#x20;
+(2) A set of directions telling the computer how to perform the task.
 
 `LAMBDA` tells Interlisp to evaluate the arguments when the function is called before moving on to executing the forms that follow. We can also use `NLAMBDA`, which does not evaluate arguments before executing forms.
 
-To clarify:&#x20;
+To clarify:
 
 LAMBDA: `(DEFINEQ (adder (LAMBDA (X  Y) (+ X Y))))`
 
@@ -42,7 +42,7 @@ NLAMBDA: `(DEFINEQ (n-adder (NLAMBDA (X Y)(+ X Y))))`
 
 `(DEFINEQ (seven (LAMBDA NIL (+ 3 4))))`  outputs `7`. The expression `(+ 3 4)` is the last form in the function body.
 
-You probably already know what functions are if you're coming from another programming language. Functions help us organize our code and save us the trouble of repeating ourselves. Think of them as an easy way to ask the computer to complete a complex task. Rather than describing the task every time, we describe it once and call it by its name when needed. A good practice is to make function names simple but descriptive.&#x20;
+You probably already know what functions are if you're coming from another programming language. Functions help us organize our code and save us the trouble of repeating ourselves. Think of them as an easy way to ask the computer to complete a complex task. Rather than describing the task every time, we describe it once and call it by its name when needed. A good practice is to make function names simple but descriptive.
 
 {% hint style="info" %}
 Refer to the [Interlisp Reference Manual's](https://interlisp.org/documentation/IRM.pdf) FUNCTION DEFINITION, MANIPULATION AND EVALUATION chapter to learn more about functions!

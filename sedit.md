@@ -1,12 +1,12 @@
 # Editing functions with SEdit
 
-Medley's Structure Editor, or SEdit, is a program for editing your code. While the Exec is a central hub for interacting with Medley, SEdit is a dedicated window for making changes to the functions, variables, macros, and data structures we have defined. Remember, all Lisp code is made up of lists, which, regardless of size and shape, can be read by Medley as a data _structure_. Just like the File Manager, SEdit interacts with live Lisp objects in memory. So, objects loaded from files and edited by SEdit still need to be saved using `MAKEFILES` , like we learned in the previous chapter.&#x20;
+Medley's Structure Editor, or SEdit, is a program for editing your code. While the Exec is a central hub for interacting with Medley, SEdit is a dedicated window for making changes to the functions, variables, macros, and data structures we have defined. Remember, all Lisp code is made up of lists, which, regardless of size and shape, can be read by Medley as a data _structure_. Just like the File Manager, SEdit interacts with live Lisp objects in memory. So, objects loaded from files and edited by SEdit still need to be saved using `MAKEFILES` , like we learned in the previous chapter.
 
 Let's define an incomplete function we'll want to edit to fix. In your Exec, type:
 
 `(DEFINEQ (new-fn (LAMBDA  (X Y)(X Y)))))`
 
-Right now, our function doesn't do anything. Trying to execute the function with two arguments outputs: "X is an undefined function".&#x20;
+Right now, our function doesn't do anything. Trying to execute the function with two arguments outputs: "X is an undefined function".
 
 We want to make two changes to `new-fn`:
 
@@ -32,9 +32,9 @@ Now, click the middle-mouse button on the black title bar to see a new menu appe
 
 <figure><img src=".gitbook/assets/sedit menu 2.png" alt="" width="376"><figcaption></figcaption></figure>
 
-Select the option Done, Compile, and Close to update our function. We are going to test our new function soon. But first, let's update the name to match what it does.&#x20;
+Select the option Done, Compile, and Close to update our function. We are going to test our new function soon. But first, let's update the name to match what it does.
 
-We can use the `RENAME` function to change the name of a symbol - for example, the name of a function. The general form is: `(RENAME old-function-name new-function-name)` .&#x20;
+We can use the `RENAME` function to change the name of a symbol - for example, the name of a function. The general form is: `(RENAME old-function-name new-function-name)` .
 
 In the Exec, type:
 
@@ -46,7 +46,7 @@ Our function name has now been changed from `new-fn` to `differ` . Try out the f
 
 #### **Comments**
 
-We can add comments in SEdit, using a semicolon.&#x20;
+We can add comments in SEdit, using a semicolon.
 
 Three levels of comments are supported in Medley. According to the Interlisp Reference Manual:
 

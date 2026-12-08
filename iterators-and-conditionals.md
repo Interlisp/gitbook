@@ -30,7 +30,7 @@ A verbose conditional block like `(if A then B else if C then D else E)` can be 
 T marks the default value. If all previous condition checks return NIL, then the argument following T is evaluated.
 {% endhint %}
 
-The arguments after COND are referred to as clauses.&#x20;
+The arguments after COND are referred to as clauses.
 
 (COND CLAUSE<sub>1</sub> CLAUSE<sub>2</sub> CLAUSE<sub>3</sub> ... CLAUSE<sub>N</sub>)
 
@@ -72,7 +72,7 @@ Medley has a large collection of iterative statement operators. Check out the IR
 
 ***
 
-**Do it yourself:** Write a loop to collect all the numbers from a list of mixed data in a new list.&#x20;
+**Do it yourself:** Write a loop to collect all the numbers from a list of mixed data in a new list.
 
 <figure><img src=".gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
 

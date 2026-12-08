@@ -2,11 +2,11 @@
 
 #### **Endless Parentheses**
 
-At the heart of Lisp, short for List Processing, are, you guessed it, LISTS! Specifically, lists that start with a left parenthesis and close with a right parenthesis.&#x20;
+At the heart of Lisp, short for List Processing, are, you guessed it, LISTS! Specifically, lists that start with a left parenthesis and close with a right parenthesis.
 
 `(1 2 3)`
 
-If you are coming from other languages, you might be used to commas as separators for list items. Items in Lisp lists are instead separated by a space.&#x20;
+If you are coming from other languages, you might be used to commas as separators for list items. Items in Lisp lists are instead separated by a space.
 
 {% hint style="info" %}
 This is why when we name things in Lisp, we use separators other than space.
@@ -28,11 +28,11 @@ In Lisp or Interlisp, a list can hold many kinds of things:
 * **Functions** are actions you can run, like `+` or `CAR`.
 * **Lists** are groups of items inside parentheses, like `(A 1 "hi")`.
 
-Each type behaves differently in evaluation: symbols get resolved to their values, functions get applied to arguments, lists are treated as code or data depending on context, numbers evaluate to themselves, and strings also evaluate to themselves without triggering any computation.&#x20;
+Each type behaves differently in evaluation: symbols get resolved to their values, functions get applied to arguments, lists are treated as code or data depending on context, numbers evaluate to themselves, and strings also evaluate to themselves without triggering any computation.
 
 So if you write `(PRINT "hello")`, Lisp sees `PRINT` as a function, `"hello"` as a string (which stays as-is), and the whole list as a command to run.
 
-Lists are a powerful data structure for representing homogeneous and hierarchical data. While other programming languages have several levels of abstraction to "assist" you in building data structures in various ways, it also results in you having to type a lot of syntactic scaffolding to get to what you need.&#x20;
+Lists are a powerful data structure for representing homogeneous and hierarchical data. While other programming languages have several levels of abstraction to "assist" you in building data structures in various ways, it also results in you having to type a lot of syntactic scaffolding to get to what you need.
 
 Lisp, however, is fast and straightforward. Everything we do in Lisp is a tree of lists or lists within lists within lists...`(you (get (the idea)))`. It's easy for us to read, understand, and write, and it's easier for the computer to parse what we write into a structure of meaningful interdependent logic.
 
@@ -44,7 +44,7 @@ On the surface, s-expressions are written with parentheses, such as `(A B C)`, o
 
 Every Lisp list is actually made from pairs. A pair is created by a cons cell, which holds two values: a CAR (the first element) and a CDR (the rest). Lists are a special kind of pair chain where the last CDR is NIL.
 
-For example, the list `(A B C)` is just shorthand for the dotted form `(A . (B . (C . NIL)))`. In other words, the parentheses version is a more convenient way to write a chain of pairs. The dotted form shows the underlying structure explicitly: each cons cell links an element to the rest of the list. We'll discuss them further in the next chapter.&#x20;
+For example, the list `(A B C)` is just shorthand for the dotted form `(A . (B . (C . NIL)))`. In other words, the parentheses version is a more convenient way to write a chain of pairs. The dotted form shows the underlying structure explicitly: each cons cell links an element to the rest of the list. We'll discuss them further in the next chapter.
 
 The Lisp evaluator processes s-expressions to produce a result. After the reader translates your code into valid s-expressions, the evaluator steps in to interpret them. It determines the correct order of operations, applies functions to arguments, and resolves variable names to their values. The final result is then passed to the printer to be displayed.
 

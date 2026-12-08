@@ -2,7 +2,7 @@
 
 Medley's File Manager subsystem (also known as the File Package) manages your code in memory and on disk. As we define and change functions, variables, and data structures, the File Manager keeps track of what we have stored in memory and what has been written to external storage. When we load a file in Medley, it parses all the text in the file as Lisp objects and data structures that are ready in memory for the system to use.  As you change your code and data, you can ask the File Manager to show your changes and store them on disk.
 
-#### For saving and loading our work, essential functions and commands (to be typed in the Exec) are:&#x20;
+#### For saving and loading our work, essential functions and commands (to be typed in the Exec) are:
 
 1.  `(FILES?)`: Displays the functions, variables, and so on we created or changed and asks for directions for each one: add it to an existing file, add it to a new file, or ignore it.  `(FILES?)` does not update the file on disk, but simply logs what should be saved. <br>
 
