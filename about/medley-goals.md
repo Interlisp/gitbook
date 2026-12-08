@@ -173,4 +173,3 @@ After my retirement in 2012, I focussed on the development of our VRE Wisski in 
 
 A while ago I tried - just for curiosity -, whether the old DOS version of Medley 2.0 would also run in the DOSBox under Mac OS X. It worked really well, and so I became even more curious whether there would be something like DOSbox for iOS - and yes, there is iDOS, basically designed to run old computer games. Now Medley 2 runs on my ipad... Actually, I don't have any further plans, and I didn't realize what happened after Medley 2.0. So, from your presentation at lispNYC I learned that there seems to be something like a new version 3.0. Sounds tempting... So, I would be glad if we could keep our contact active.
 
-### &#x20;<a href="#_58b77cisf4ou" id="_58b77cisf4ou"></a>
