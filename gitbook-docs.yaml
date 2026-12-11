@@ -1,0 +1,11 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Medley Interlisp for the Newcomer
+  structure:
+    - type: space
+      key: space-1
+      title: Medley Interlisp for the Newcomer
+      path: medley-interlisp-for-the-newcomer
+      default: true
+      content:
+        directory: ./
