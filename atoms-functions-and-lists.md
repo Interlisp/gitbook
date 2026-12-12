@@ -37,7 +37,7 @@ Lists end when a CDR is `NIL`.
 
 {% hint style="info" %}
 The examples in this section assume you're using an Interlisp Exec and have set your
-readtable to `XCL`. See [how to do this here.](understanding-and-navigating-the-interface#xcl-readtable)
+readtable to `XCL`. See [how to do this here.](understanding-and-navigating-the-interface.md#who-line)
 {% endhint %}
 
 Lisp writes lists as a left parenthesis (`(`) followed by the list's contents, if any, and ending with

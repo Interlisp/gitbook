@@ -56,9 +56,9 @@ case-sensitive (so `FUNCTION-NAME` and `function-name` do not refer to the same
 functions).
 
 Sometimes, Medley's error-checking module will interpret the right case even if
-you make a mistake, or it may ask you for confirmation. But
-<a id="xcl-readtable"></a>**if you want a smoother
-typing experience without having to worry about case, you can switch to the
+you make a mistake, or it may ask you for confirmation.
+**For a smoother
+typing experience without worrying about case, you can switch to the
 `XCL` readtable, which lets you type lowercase symbols and converts them to uppercase.**
 
 #### Help and Optional Features:
