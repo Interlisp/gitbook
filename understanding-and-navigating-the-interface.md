@@ -32,9 +32,9 @@ and display system.  [This important information is documented here](https://int
 
 When you have multiple executive windows open, each Exec's command
 prompt displays which window it is (as in: is this the second, third, or the seven-hundredth
-exec) and the line number in relation to the other execs present. So, if you're
-on Line 8 on one window, the new line when you switch to a new window will be
-Line 9, even if the previous line was something else.
+Exec) and the _event_ number.  Medley keeps track of your work in the Exec in the
+global _history list_.  If you've executed event 8 in one Exec, when you switch to a new Exec
+you'll be prompted for event 9.
 
 #### Prompt Window:
 
@@ -56,9 +56,10 @@ case-sensitive (so `FUNCTION-NAME` and `function-name` do not refer to the same
 functions).
 
 Sometimes, Medley's error-checking module will interpret the right case even if
-you make a mistake, or it may ask you for confirmation. But if you want a smoother
+you make a mistake, or it may ask you for confirmation. But
+<a id="xcl-readtable"></a>**if you want a smoother
 typing experience without having to worry about case, you can switch to the
-`XCL` readtable, which lets you type lowercase symbols and converts them to uppercase.
+`XCL` readtable, which lets you type lowercase symbols and converts them to uppercase.**
 
 #### Help and Optional Features:
 
@@ -103,10 +104,9 @@ will be selected.
 
 <figure><img src=".gitbook/assets/image (16).png" alt=""><figcaption></figcaption></figure>
 
-To expand a menu item: If the item has a gray arrow, sliding the pointer over it
-will open a submenu; again, release the right button when the item you want is
-highlighted. You can technically switch which mouse button is held down while
-navigating, as long as one button stays pressed, but this is rarely necessary.
+To expand a menu item: If the item has a gray arrow on the right side, as with `EXEC` in the figure below,
+To expand a menu item: If the item has a gray arrow on the right side, as with `EXEC` in the figure belowa id,
+slide the pointer over it to open a submenu; again, release the right button when you've highlighted the item you want.
 
 <figure><img src=".gitbook/assets/image (17).png" alt=""><figcaption></figcaption></figure>
 

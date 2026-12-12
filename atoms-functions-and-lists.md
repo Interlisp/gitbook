@@ -2,77 +2,101 @@
 
 #### Atoms and S-Expressions
 
-The smallest parts of Lisp code are called atoms. An atom can be a number, a symbol, or a name that identifies a function or variable. Some atoms are built into the language, like `+` for addition, while others are defined by the programmer, like variable names or custom function names.
+The most basic Lisp object is the _atom_. An atom can be a number (e.g., `10`, `3.1415`) or a symbol (e.g., `+`, `SETQ`, `REVERSE`).
+You can assign a value or function to an atom and use the atom to refer to it.
+Some atoms' definitions come built into the language, like `+` for the arithmetic addition function, or `PROMPTWINDOW` for
+the prompt window.
 
-Everything in Lisp, whether an atom or a collection of atoms, is represented as a symbolic expression, or s-expression. Atoms are s-expressions by themselves, while lists are s-expressions that contain other s-expressions, written with parentheses: `(A B C)` is a list containing three s-expressions.
+#### Lists
 
-By combining atoms into lists and other s-expressions, we can build more complex logic and programs.
+A _list_ is an ordered collection of objects.  They are fundamental to the
+language: the name Lisp comes from "List Processing." 
+
+A list can contain atoms, such as numbers or symbols, and other lists.  We use lists to
+hold structured data and, just as importantly, to represent Lisp programs.
+
+One of Lisp's special powers is _homoiconicity_ - the ability to represent both code and data
+using the same structure: lists. Most programming languages let us automate the manipulation of
+data. In Lisp, we can go further: we can manipulate our code as data.
+This lets us write programs that inspect, transform, and generate other programs.
+Pretty cool!
+
+Lists are built of pairs of objects.  The `CONS` function (from "construct")
+creates a pair, or a **cons cell**.  A cons cell contains two parts:
+
+* The **CAR**, the first element
+* The **CDR**, the second element
+
+These are historical terms that have persisted from the earliest Lisp implementation.
+To make them easier to read, Common Lisp also defines `FIRST` as an alias for `CAR` and `REST`
+as an alias for `CDR`.
+
+Every list in Lisp is made of cons cells linked together.
+A single cons cell can hold atoms or other cons cells in either its CAR or CDR.
+Lists end when a CDR is `NIL`.
+
+{% hint style="info" %}
+The examples in this section assume you're using an Interlisp Exec and have set your
+readtable to `XCL`. See [how to do this here.](understanding-and-navigating-the-interface#xcl-readtable)
+{% endhint %}
+
+Lisp writes lists as a left parenthesis (`(`) followed by the list's contents, if any, and ending with
+a right parenthesis (`)`).
+
+For example:
+
+* `(CONS 1 2)` produces the dotted pair `(1 . 2)`. Here `1` is the CAR and `2` is the CDR.
+* `(LIST 1 2 3)` produces `(1 2 3)`, which is shorthand for `(CONS 1 (CONS 2 (CONS 3 NIL)))`.
+Each cons cell links one element to the rest of the list.
+
+The `LIST` function is a convenient way to build a chain of cons cells.
+
+#### S-expressions
+
+Atoms and lists are collectively known as "symbolic expressions," more
+commonly called "s-expressions."  You'll come across this term a lot in Lisp.
+
+In other words, atoms are s-expressions and lists are s-expressions that contain other s-expressions.
+`(A B (C D))` is a list containing three s-expressions: `A`, `B`, and `(C D)`.
 
 #### Functions
 
-Functions are reusable tasks broken down into steps for computers to understand. A function is made of three key components:
+You probably already know what functions are if you're coming from another programming language.
+Functions help us organize our code and save us the trouble of repeating ourselves.
+Think of them as an easy way to ask the computer to complete a complex task. Rather than describing
+the task every time, we describe it once and call it by its name when needed. A good practice is to make
+function names simple but descriptive.
 
-(1) A name so we can call it. Calling a function tells the computer to start the task.
+In Lisp, a function has three key components:
 
-In Interlisp, we can define a function with `DEFINEQ` .
+1. A name so we can _call_ (run) it. Calling a function tells the computer to start the task.
 
-`(DEFINEQ (function-name (LAMBDA (X Y) (PRINT X) (PRINT Y))))` defines a function called function-name with the arguments `X` and `Y` and the "forms" `(PRINT X)` and `(PRINT Y)`.
+2. The function's _arguments_, also called parameters.
 
-We call functions by enclosing them in parentheses: `(function-name X Y)`.
+3. "Forms" that lay out the logic the function should execute.
+Think of forms as logic encapsulated as lists that uses the arguments passed.
+
+In Interlisp, we can define a function with `DEFINEQ`.
+
+`(DEFINEQ (MY_FUNCTION (X Y) (PRINT X) (PRINT Y)))` defines a function called `MY_FUNCTION`
+with the arguments `X` and `Y` and two forms, `(PRINT X)` and `(PRINT Y)`.
+When it runs it will call the built-in `PRINT` function twice, executing
+`(PRINT X)` and `(PRINT Y)`.
+
+We call functions by enclosing them in parentheses with the data we're _passing_ them:
+`(MY_FUNCTION 10 20)`.
 
 {% hint style="info" %}
-Make sure you are in an Interlisp Exec. DEFINEQ is specific to Interlisp and won't work for Common Lisp.
+When you try this out, make sure you are in an Interlisp Exec. `DEFINEQ` is specific to Interlisp.
 {% endhint %}
 
-(2) A set of directions telling the computer how to perform the task.
-
-`LAMBDA` tells Interlisp to evaluate the arguments when the function is called before moving on to executing the forms that follow. We can also use `NLAMBDA`, which does not evaluate arguments before executing forms.
-
-To clarify:
-
-LAMBDA: `(DEFINEQ (adder (LAMBDA (X  Y) (+ X Y))))`
-
-* When called `(adder 3 (+ 3 4))` outputs `10`because the LAMBDA function evaluated `(+ 3 4)` before assigning that value to `Y` . So, the output is X (3) + Y (7) = 10.
-
-NLAMBDA: `(DEFINEQ (n-adder (NLAMBDA (X Y)(+ X Y))))`
-
-* When called `(n-adder 3 (+ 3 4))` outputs `(+ 3 4) is not a NUMBER` because it expects `Y` to be  a number that `+`can add to `X` (3) but instead encounters an expression which it has been told not to evaluate by NLAMBDA.
-
-(3) Forms that lay out the logic the function should execute. Think of forms as logic encapsulated as lists that uses the arguments passed.
-
-`(DEFINEQ (seven (LAMBDA NIL (+ 3 4))))`  outputs `7`. The expression `(+ 3 4)` is the last form in the function body.
-
-You probably already know what functions are if you're coming from another programming language. Functions help us organize our code and save us the trouble of repeating ourselves. Think of them as an easy way to ask the computer to complete a complex task. Rather than describing the task every time, we describe it once and call it by its name when needed. A good practice is to make function names simple but descriptive.
+`(DEFINEQ (RETURN-SEVEN (+ 3 4)))` defines a function that returns the value `7` when
+it's called. The expression `(+ 3 4)` is the last (and only!) form in the function body.
 
 {% hint style="info" %}
 Refer to the [Interlisp Reference Manual's](https://interlisp.org/documentation/IRM.pdf) FUNCTION DEFINITION, MANIPULATION AND EVALUATION chapter to learn more about functions!
 {% endhint %}
 
-#### Lists
-
-A list in Lisp is an ordered collection of s-expressions enclosed in parentheses. Lists are fundamental to Lisp because the name itself stands for List Processing. A list can contain atoms, such as numbers or symbols, and other s-expressions. Lists allow Lisp to represent sequences of operations, arguments for functions, or structured data. By combining atoms and lists in this way, we can build expressions of any complexity.
-
-One of Lisp's special powers is _homoiconicity-_ the ability to represent both code and data using the same structure: lists. Most programming languages let us automate the manipulation of data. In Lisp, we can go further: we can manipulate our logic/code as data. This opens the door to inspecting, transforming, or even generating code programmatically. Pretty cool!
-
-`CONS` is the primary function for constructing pairs in Lisp. Each pair, called a **cons cell**, contains exactly two parts:
-
-* The **CAR**, which holds the first element
-* The **CDR**, which holds the second element
-
-These are historical terms that have persisted from the early days of Lisp. To make them easier to read, Common Lisp also defines `FIRST` as an alias for `CAR` and `REST` as an alias for `CDR`.
-
-Every list in Lisp is made from cons cells linked together. A single cons cell can hold atoms or other cons cells in either its CAR or CDR. Lists end when a CDR is `NIL`.
-
-For example:
-
-* `(CONS 1 2)` produces the dotted pair `(1 . 2)`. Here `1` is the CAR and `2` is the CDR.
-* `(LIST 1 2 3)` produces `(1 2 3)`, which is shorthand for `(CONS 1 (CONS 2 (CONS 3 NIL)))`. Each cons cell links one element to the rest of the list.
-
-In other words, `LIST` is just a convenient way to build a chain of cons cells.
-
-{% hint style="info" %}
-To wrap your head around the relationship between atoms, lists, and functions, consider this: We can build functions by combining atoms into a list. Our function can be given a name. This name, a symbol, can be used as an atom alongside other atoms in a new list.
-{% endhint %}
 
 
 
