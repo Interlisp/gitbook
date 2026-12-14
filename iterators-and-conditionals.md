@@ -1,44 +1,54 @@
 # Iterators and Conditionals
 
-Medley offers a set of useful functions and operators for conditionals and loops (e.g., COND, IF, AND, OR, FOR, WHILE). It also provides us with a list of functions to compare our data and understand its type.
+Medley offers a set of useful functions and operators for conditionals and loops (e.g., `COND`, `IF`,
+`AND`, `OR`, `FOR`, `WHILE`). It also provides us with functions to compare values
+and understand their types.
 
-You can refer to the [IRM](https://interlisp.org/documentation/IRM.pdf)'s Chapter 9, "Lists and Iterative Statements," for an exhaustive list of available options. Here are a select few as examples:
+You can refer to the [IRM](https://interlisp.org/documentation/IRM.pdf)'s _Lists and Iterative Statements_ chapter for an exhaustive list of
+available options. Here are some examples:
 
-`(FLOATP X)`: Returns x if x is a floating point number. Otherwise returns NIL.
+`(FLOATP X)`: Returns `X` if `X` is a floating point number. Otherwise, it returns `NIL`.
 
-`(NUMBERP X)`: Returns x if x is a number of any type. Otherwise returns NIL.
+`(NUMBERP X)`: Returns `X` if `X` is a number of any type. Otherwise, it returns `NIL`.
 
-`(STRINGP X)`: Returns x if x is a string. Otherwise returns NIL.
+`(STRINGP X)`: Returns `X` if `X` is a string. Otherwise, it returns `NIL`.
 
-`(EQP X Y)`: Returns T if x and y are numbers and equal in value. Otherwise returns NIL.
+`(EQP X Y)`: Returns T if `X` and `Y` are numbers and equal in value. Otherwise, it returns `NIL`.
 
-`(EQUAL X Y)`: Returns T if X and Y are numbers with equal value, or strings with the same sequence of characters, or lists where CAR of X and Y and CDR of X and Y are equal. Otherwise returns NIL.
+`(EQUAL X Y)`: Returns T if X and Y are numbers with equal value, or strings with the same sequence of
+characters, or lists where CAR of X and Y and CDR of X and Y are equal. Otherwise, it returns `NIL`.
 
 {% hint style="info" %}
-Functions ending with “P” are called _predicates._ They test a condition and return a true value (any non-`NIL` object) or `NIL`.
+Functions ending with “P” are called _predicates._ They test a condition and return a true value
+(any non-`NIL` object) or `NIL`.
 {% endhint %}
 
 #### Conditionals
 
-You may have used `if/else` statements in other programming languages. In Interlisp, `COND` lets you chain together multiple conditional branches concisely. If you're familiar with `switch` statements in C++ or C#, or `match` blocks in Python, `COND` serves a similar purpose- evaluating conditions in order and returning the result of the first one that succeeds.
+You may have used `if/else` statements in other programming languages. In Interlisp, `COND` lets you chain 
+together multiple conditional branches concisely. If you're familiar with `switch` statements in C++
+or C#, or `match` blocks in Python, `COND` serves a similar purpose: evaluating conditions in order and
+returning the result of the first one that succeeds.
 
 A verbose conditional block like `(if A then B else if C then D else E)` can be rewritten instead as:
 
-`(COND (A B)(C D)(T E))`
+`(COND (A B) (C D) (T E))`
 
 {% hint style="info" %}
-T marks the default value. If all previous condition checks return NIL, then the argument following T is evaluated.
+`T`, which is Interlisp's _true_, marks the default value. If all previous condition checks return `NIL`, then the expression following
+`T` is evaluated and returned.
 {% endhint %}
 
-The arguments after COND are referred to as clauses.
+The forms after `COND` are referred to as clauses.
 
 (COND CLAUSE<sub>1</sub> CLAUSE<sub>2</sub> CLAUSE<sub>3</sub> ... CLAUSE<sub>N</sub>)
 
-Each clause is evaluated in order and is a list of the form (P<sub>1</sub> C<sub>1</sub> ... C<sub>1N</sub>). Here, P is the condition to be checked. If P<sub>1</sub> returns true, then C<sub>1</sub> to C<sub>1N</sub> are evaluated sequentially. If P1 is not true, then we evaluate P2 and then P3, and so on. If none of the conditions are true, then `COND` returns NIL.
+Each clause is evaluated in order and is a list of the form (P<sub>1</sub> C<sub>1</sub> ... C<sub>N</sub>). Here, P is the condition to be checked. If P<sub>1</sub> returns true, then C<sub>1</sub> to C<sub>1N</sub> are evaluated sequentially. If P1 is not true, then we evaluate P2 and then P3, and so on. If none of the conditions are true, then `COND` returns NIL.
 
 ***
 
-**Do it yourself:** Write a small function using COND to identify whether a value is a string or a number and print that answer.
+**Do it yourself:** Write a small function using `COND` to identify whether a value is a string or a
+number and print that answer.
 
 Your function should look similar to this:
 
@@ -52,7 +62,8 @@ Similar to other languages, you can use operators like FOR and WHILE to set up l
 
 `(for X from 1 to 5 do (PRINT X))`
 
-Medley has a large collection of iterative statement operators. Check out the IRM's _Conditionals and Iterative Statements_ chapter for a full list. Here's a small collection:
+Medley has a large collection of iterative statement operators. Check out the IRM's
+_Conditionals and Iterative Statements_ chapter for a full list. Here's a small collection:
 
 `DO`: Evaluates the form/argument for each iteration.
 
@@ -76,7 +87,7 @@ Medley has a large collection of iterative statement operators. Check out the IR
 
 <figure><img src=".gitbook/assets/image (25).png" alt=""><figcaption></figcaption></figure>
 
-Can you put a loop inside a COND statement? Give it a try!
+Can you put a loop inside a `COND` statement? Give it a try!
 
 
 

@@ -92,10 +92,12 @@ When you try this out, make sure you are in an Interlisp Exec. `DEFINEQ` is spec
 {% endhint %}
 
 `(DEFINEQ (RETURN-SEVEN () (+ 3 4)))` defines a function that returns the value `7` when
-it's called.  It accepts no (`()`) arguments. The expression `(+ 3 4)` is the last (and only!) form in the function body.
+it's called.  It accepts no (`()`) arguments. The expression `(+ 3 4)` is the last (and only!) form in
+the function body.
 
 {% hint style="info" %}
-Refer to the [Interlisp Reference Manual's](https://interlisp.org/documentation/IRM.pdf) FUNCTION DEFINITION, MANIPULATION AND EVALUATION chapter to learn more about functions!
+Refer to the [Interlisp Reference Manual's](https://interlisp.org/documentation/IRM.pdf) _Function Definition, Manipulation and Evaluation_
+chapter to learn more about functions!
 {% endhint %}
 
 
