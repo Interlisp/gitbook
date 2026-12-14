@@ -45,9 +45,10 @@ a right parenthesis (`)`).
 
 For example:
 
-* `(CONS 1 2)` produces the dotted pair `(1 . 2)`. Here `1` is the CAR and `2` is the CDR.
+* `(CONS 1 2)` produces the _dotted pair_ `(1 . 2)`. Here `1` is the CAR and `2` is the CDR.
 * `(LIST 1 2 3)` produces `(1 2 3)`, which is shorthand for `(CONS 1 (CONS 2 (CONS 3 NIL)))`.
 Each cons cell links one element to the rest of the list.
+* `(LIST 1 2 (LIST 3 4))` produces `(1 2 (3 4))`. Lists can contain other lists.
 
 The `LIST` function is a convenient way to build a chain of cons cells.
 
@@ -57,15 +58,15 @@ Atoms and lists are collectively known as "symbolic expressions," more
 commonly called "s-expressions."  You'll come across this term a lot in Lisp.
 
 In other words, atoms are s-expressions and lists are s-expressions that contain other s-expressions.
-`(A B (C D))` is a list containing three s-expressions: `A`, `B`, and `(C D)`.
+`(A (B C) D)` is a list containing three s-expressions: `A`, `(B C)`, and `D`.
 
 #### Functions
 
 You probably already know what functions are if you're coming from another programming language.
 Functions help us organize our code and save us the trouble of repeating ourselves.
 Think of them as an easy way to ask the computer to complete a complex task. Rather than describing
-the task every time, we describe it once and call it by its name when needed. A good practice is to make
-function names simple but descriptive.
+the task every time, we describe it once and call it by its name when needed. It's good practice to give
+functions simple but descriptive names.
 
 In Lisp, a function has three key components:
 
@@ -78,20 +79,20 @@ Think of forms as logic encapsulated as lists that uses the arguments passed.
 
 In Interlisp, we can define a function with `DEFINEQ`.
 
-`(DEFINEQ (MY_FUNCTION (X Y) (PRINT X) (PRINT Y)))` defines a function called `MY_FUNCTION`
+`(DEFINEQ (MY-FUNCTION (X Y) (PRINT X) (PRINT Y)))` defines a function called `MY-FUNCTION`
 with the arguments `X` and `Y` and two forms, `(PRINT X)` and `(PRINT Y)`.
 When it runs it will call the built-in `PRINT` function twice, executing
 `(PRINT X)` and `(PRINT Y)`.
 
 We call functions by enclosing them in parentheses with the data we're _passing_ them:
-`(MY_FUNCTION 10 20)`.
+`(MY-FUNCTION 10 20)`.
 
 {% hint style="info" %}
 When you try this out, make sure you are in an Interlisp Exec. `DEFINEQ` is specific to Interlisp.
 {% endhint %}
 
-`(DEFINEQ (RETURN-SEVEN (+ 3 4)))` defines a function that returns the value `7` when
-it's called. The expression `(+ 3 4)` is the last (and only!) form in the function body.
+`(DEFINEQ (RETURN-SEVEN () (+ 3 4)))` defines a function that returns the value `7` when
+it's called.  It accepts no (`()`) arguments. The expression `(+ 3 4)` is the last (and only!) form in the function body.
 
 {% hint style="info" %}
 Refer to the [Interlisp Reference Manual's](https://interlisp.org/documentation/IRM.pdf) FUNCTION DEFINITION, MANIPULATION AND EVALUATION chapter to learn more about functions!
